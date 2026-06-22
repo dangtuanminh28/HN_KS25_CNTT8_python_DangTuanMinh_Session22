@@ -1,0 +1,12 @@
+'''
+1. Đặt 1 break point dòng if distance >= 20: nhập distance == 25
+Khi đó điều kiện base_rate: 
+    Trước khi chạy: base_rate = 30000 (Hệ thống đang nhận đúng phí "express")
+    Sau khi chạy: base_rate = 10000 (Bị gán đè hoàn toàn thay vì cộng dồn)
+
+2. Do level=logging.WARNING log INFO có độ ưu tiên thấp hơn WARNING nên nó không được in ra
+Cách sửa: Cần sửa tham số level trong logging.basicConfig() thành logging.INFO
+
+3. Vị trí lỗi: code base_rate = 10000 trong điều kiện if distance >= 20: 
+Vì thay vì cộng dồn chi phí, câu lệnh gán toán tử '=', nên nó gán giá trị và kết quả cuối cùng bị giảm đi thay vì được phụ thu thêm
+'''
